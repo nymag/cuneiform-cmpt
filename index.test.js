@@ -76,6 +76,32 @@ describe('index', function () {
       assert.equal(Object.hasOwn(save(mockRef, {}, {}), 'overrideUrl'), false);
     });
 
+    it('sets cuneiformIgnore from disabled, or from botIgnore when disabled is not set', function () {
+      assert.equal(save(mockRef, {disabled: true}, {}).cuneiformIgnore, true);
+      assert.equal(save(mockRef, {botIgnore: true}, {}).cuneiformIgnore, true);
+      assert.equal(save(mockRef, {disabled: false, botIgnore: true}, {}).cuneiformIgnore, true);
+      assert.equal(save(mockRef, {disabled: true, botIgnore: false}, {}).cuneiformIgnore, true);
+      assert.equal(save(mockRef, {disabled: false, botIgnore: false}, {}).cuneiformIgnore, false);
+      assert.equal(save(mockRef, {}, {}).cuneiformIgnore, undefined);
+    });
+
+    it('sets cuneiformScopes from dedupeContexts, and the query from the descriptors and the site', function () {
+      const result = save(mockRef, {dedupeContexts: ['a', 'b'], includeTags: ['t'], elasticIndex: 'idx'}, {site: {slug: 'nym'}});
+
+      assert.deepStrictEqual(result.cuneiformScopes, ['a', 'b']);
+      assert.equal(result.cuneiformQuery.index, 'idx');
+      assert.deepStrictEqual(result.cuneiformQuery.body.query.bool.should, [{term: {site: 'nym'}}]);
+    });
+
+    it('changes and returns the data it was given, and works without locals', function () {
+      const data = {includeTags: [{text: 'a'}]},
+        result = save(mockRef, data);
+
+      assert.equal(result, data);
+      assert.deepStrictEqual(data.includeTags, [{text: 'a'}]);
+      assert.deepStrictEqual(save(mockRef, {includeTags: [{text: 'a'}]}, {edit: true}).includeTags, ['a']);
+    });
+
     it('pins the component to the article at the overrideUrl', function () {
       const result = save(mockRef, {overrideUrl: 'https://www.thecut.com/article/a-story.html', includeTags: ['a']}, {});
 
@@ -146,6 +172,17 @@ describe('index', function () {
 
     it('returns "video" if the article has the tag "original video"', function () {
       assert.equal(getCallout({tags: ['original video']}), 'video');
+    });
+
+    it('finds the tags in a string or an object of tags too', function () {
+      assert.equal(getCallout({tags: 'a video clip'}), 'video');
+      assert.equal(getCallout({tags: {a: 'gallery'}}), 'gallery');
+      assert.equal(getCallout({tags: null}), '');
+      assert.equal(getCallout({tags: 5}), '');
+    });
+
+    it('works as an array callback, which passes the index and the array too', function () {
+      assert.deepStrictEqual([{tags: ['video']}, {tags: ['gallery']}, {}].map(getCallout), ['video', 'gallery', '']);
     });
 
     it('returns "gallery" if the article has the tag "gallery"', function () {

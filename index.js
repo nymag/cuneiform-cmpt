@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const _includes = require('lodash/includes'),
+const includes = require('./lib/includes'),
   toHttp = require('./lib/override-url'),
   queryUtil = require('./lib/query-util'),
   { ARRAY_CONTENT_DESCRIPTORS } = require('./lib/constants');
@@ -72,9 +72,9 @@ function render(ref, data, locals) {
  */
 function getCallout(articleData) {
   if (articleData) {
-    if (_includes(articleData.tags, 'video') || _includes(articleData.tags, 'original video')) {
+    if (includes(articleData.tags, 'video') || includes(articleData.tags, 'original video')) {
       return 'video';
-    } else if (_includes(articleData.tags, 'gallery')) {
+    } else if (includes(articleData.tags, 'gallery')) {
       return 'gallery';
     }
   }
