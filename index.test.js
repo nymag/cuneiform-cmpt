@@ -59,12 +59,28 @@ describe('index', function () {
       assert.deepStrictEqual(pick(save(mockRef, mockData, {edit: true}), expectedResult), expectedResult);
     });
 
+    // a bare host gets a slash: url-parse 1.4.0, which this repo's lockfile used to resolve, did not add it, but
+    // url-parse 1.5 (what nymag/sites installs) does, and so do the built-in URL and the rewrite in lib/override-url
     it('converts https overrideUrls to http', function () {
-      assert.equal(save(mockRef, {overrideUrl: 'https://foo.com'}, {}).overrideUrl, 'http://foo.com');
+      assert.equal(save(mockRef, {overrideUrl: 'https://foo.com'}, {}).overrideUrl, 'http://foo.com/');
+      assert.equal(save(mockRef, {overrideUrl: 'https://www.thecut.com/article/a-story.html?utm=x#top'}, {}).overrideUrl, 'http://www.thecut.com/article/a-story.html?utm=x#top');
     });
 
     it('converts relative overrideUrls to http', function () {
-      assert.equal(save(mockRef, {overrideUrl: '//foo.com'}, {}).overrideUrl, 'http://foo.com');
+      assert.equal(save(mockRef, {overrideUrl: '//foo.com'}, {}).overrideUrl, 'http://foo.com/');
+    });
+
+    it('leaves a missing or empty overrideUrl alone', function () {
+      assert.equal(save(mockRef, {overrideUrl: ''}, {}).overrideUrl, '');
+      assert.equal(save(mockRef, {overrideUrl: null}, {}).overrideUrl, null);
+      assert.equal(Object.hasOwn(save(mockRef, {}, {}), 'overrideUrl'), false);
+    });
+
+    it('pins the component to the article at the overrideUrl', function () {
+      const result = save(mockRef, {overrideUrl: 'https://www.thecut.com/article/a-story.html', includeTags: ['a']}, {});
+
+      assert.equal(result.cuneiformPinned, true);
+      assert.deepStrictEqual(result.cuneiformQuery.body.query, {term: {canonicalUrl: 'http://www.thecut.com/article/a-story.html'}});
     });
   });
 

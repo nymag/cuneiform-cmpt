@@ -28,8 +28,7 @@
     "node": ">=26.12.1"
   },
   "dependencies": {
-    "lodash": "^4.17.10",
-    "url-parse": "^1.4.0"
+    "lodash": "^4.17.10"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

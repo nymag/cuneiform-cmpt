@@ -6,7 +6,7 @@
 'use strict';
 
 const _includes = require('lodash/includes'),
-  urlParse = require('url-parse'), // smaller than native url lib
+  toHttp = require('./lib/override-url'),
   queryUtil = require('./lib/query-util'),
   { ARRAY_CONTENT_DESCRIPTORS } = require('./lib/constants');
 
@@ -37,10 +37,7 @@ function save(ref, data, locals) {
   // convert overrideUrls to HTTP because canonicalUrls are stored
   // as HTTP in Elastic
   if (data.overrideUrl) {
-    const url = urlParse(data.overrideUrl);
-
-    url.set('protocol', 'http:');
-    data.overrideUrl = url.toString();
+    data.overrideUrl = toHttp(data.overrideUrl);
   }
   data.cuneiformQuery = queryUtil.buildQuery(data, locals);
   data.cuneiformScopes = data.dedupeContexts;
