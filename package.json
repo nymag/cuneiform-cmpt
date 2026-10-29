@@ -4,13 +4,18 @@
   "version": "1.0.3",
   "main": "index.js",
   "scripts": {
+    "lint": "eslint",
     "test-local": "node --test index.test.js \"lib/*.test.js\"",
-    "test": "node --test --experimental-test-coverage --test-coverage-exclude=\"**/*.test.js\" --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 index.test.js \"lib/*.test.js\""
+    "test": "npm run lint && node --test --experimental-test-coverage --test-coverage-exclude=\"**/*.test.js\" --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 index.test.js \"lib/*.test.js\""
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "lodash": "^4.17.10",
     "url-parse": "^1.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0"
   }
 }
