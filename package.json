@@ -1,15 +1,32 @@
 {
   "name": "@nymag/cuneiform-cmpt",
-  "description": "",
   "version": "1.0.3",
+  "description": "The save and render functions the Cuneiform components share: they turn what editors choose into an Elastic query",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "lib",
+    "!**/*.test.js"
+  ],
   "scripts": {
     "lint": "eslint",
     "test-local": "node --test index.test.js \"lib/*.test.js\"",
     "test": "npm run lint && node --test --experimental-test-coverage --test-coverage-exclude=\"**/*.test.js\" --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 index.test.js \"lib/*.test.js\""
   },
-  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nymag/cuneiform-cmpt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nymag/cuneiform-cmpt/issues"
+  },
+  "homepage": "https://github.com/nymag/cuneiform-cmpt#readme",
+  "author": "New York Media",
   "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=26.12.1"
+  },
   "dependencies": {
     "lodash": "^4.17.10",
     "url-parse": "^1.4.0"
