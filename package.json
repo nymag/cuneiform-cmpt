@@ -1,6 +1,6 @@
 {
   "name": "@nymag/cuneiform-cmpt",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "The save and render functions the Cuneiform components share: they turn what editors choose into an Elastic query",
   "main": "index.js",
   "files": [
