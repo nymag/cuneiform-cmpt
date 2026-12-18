@@ -64,7 +64,7 @@ This is what url-parse 1.5 did to the string before it was removed (`lib/overrid
 
 ## Development
 
-Node 26.12.1 (`.nvmrc`), no dependencies; ESLint and the tests are the only development tools.
+Node 26.15.1 (`.nvmrc`), no dependencies; ESLint and the tests are the only development tools.
 
 ```
 npm ci
